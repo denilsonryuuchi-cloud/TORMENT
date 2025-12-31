@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz 2026 - Clã TormenT</title>
+    <meta property="og:title" content="Feliz 2026 - Clã TormenT">
+    <meta property="og:description" content="A Família Torment agradece aos ADMs e deseja um 2026 abençoado!">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&h=630&q=80">
+    <meta property="og:url" content="https://clan-torment-2026-adms.vercel.app">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 50%, #16213e 100%);
+            color: #f5f5f5;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Efeitos de partículas */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .particle {
+            position: absolute;
+            background-color: rgba(255, 215, 0, 0.7);
+            border-radius: 50%;
+            animation: float 5s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        /* Cabeçalho */
+        .header {
+            text-align: center;
+            padding: 2rem 0;
+            position: relative;
+        }
+        
+        .clan-name {
+            font-family: 'Cinzel', serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            color: #d4af37;
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.7);
+            letter-spacing: 8px;
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .clan-name::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 10%;
+            width: 80%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            color: #b8b8b8;
+            letter-spacing: 4px;
+            margin-bottom: 3rem;
+        }
+        
+        /* Conteúdo principal */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 3rem 0;
+        }
+        
+        .message-box {
+            background: rgba(22, 33, 62, 0.7);
+            border: 2px solid #d4af37;
+            border-radius: 15px;
+            padding: 3rem;
+            max-width: 900px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(5px);
+            animation: pulse 4s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3); }
+            100% { box-shadow: 0 10px 40px rgba(212, 175, 55, 0.6); }
+        }
+        
+        .message-box h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: #d4af37;
+            margin-bottom: 1.5rem;
+            letter-spacing: 3px;
+        }
+        
+        .message-box h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: #ffd700;
+            margin: 2rem 0 1rem 0;
+            letter-spacing: 2px;
+        }
+        
+        .message-box p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 1.2rem;
+            color: #e0e0e0;
+        }
+        
+        .highlight {
+            color: #d4af37;
+            font-weight: 600;
+        }
+        
+        .adm-special {
+            background: rgba(255, 215, 0, 0.1);
+            border-left: 4px solid #ffd700;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            text-align: left;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .adm-special p {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            color: #ffd700;
+        }
+        
+        /* Caixa de mensagem especial para ADMs */
+        .adm-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(255, 215, 0, 0.1));
+            border: 2px solid #ffd700;
+            border-radius: 15px;
+            padding: 2.5rem;
+            max-width: 900px;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .adm-box::before {
+            content: '🌟';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 2rem;
+        }
+        
+        .adm-box::after {
+            content: '🌟';
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 2rem;
+        }
+        
+        .adm-box h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: #ffd700;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        /* Contagem regressiva */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .countdown-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 10px;
+            padding: 1.5rem 1rem;
+            min-width: 120px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .countdown-value {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #d4af37;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+        
+        .countdown-label {
+            font-size: 1rem;
+            color: #b8b8b8;
+            margin-top: 0.5rem;
+            letter-spacing: 1px;
+        }
+        
+        /* Botão de compartilhamento */
+        .share-button {
+            background: linear-gradient(45deg, #d4af37, #ffd700);
+            color: #0a0a1a;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 2rem 0;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+        
+        .share-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.6);
+        }
+        
+        /* Rodapé */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            margin-top: 3rem;
+        }
+        
+        .signature {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: #d4af37;
+            letter-spacing: 3px;
+            margin-top: 1rem;
+        }
+        
+        .year-2026 {
+            font-size: 8rem;
+            font-weight: 900;
+            color: rgba(212, 175, 55, 0.1);
+            position: absolute;
+            bottom: -30px;
+            right: 50px;
+            z-index: 0;
+            user-select: none;
+        }
+        
+        /* Animações de fogo de artifício */
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            z-index: 0;
+        }
+        
+        /* Toast de compartilhamento */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(212, 175, 55, 0.95);
+            color: #0a0a1a;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-weight: 600;
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+        
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+        
+        /* Coração pulsante */
+        .heart {
+            color: #ff4757;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .clan-name {
+                font-size: 3rem;
+                letter-spacing: 5px;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .message-box {
+                padding: 2rem;
+                margin: 1rem;
+            }
+            
+            .message-box h2 {
+                font-size: 2rem;
+            }
+            
+            .message-box h3 {
+                font-size: 1.5rem;
+            }
+            
+            .countdown {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+            
+            .countdown-item {
+                min-width: 100px;
+            }
+            
+            .year-2026 {
+                font-size: 5rem;
+                bottom: 10px;
+                right: 20px;
+            }
+            
+            .adm-box {
+                padding: 1.5rem;
+                margin: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .clan-name {
+                font-size: 2.5rem;
+                letter-spacing: 3px;
+            }
+            
+            .message-box {
+                padding: 1.5rem;
+            }
+            
+            .message-box h2 {
+                font-size: 1.8rem;
+            }
+            
+            .message-box p {
+                font-size: 1.1rem;
+            }
+            
+            .countdown-value {
+                font-size: 2.5rem;
+            }
+            
+            .share-button {
+                padding: 12px 24px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Partículas flutuantes -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Fogos de artifício -->
+    <div class="fireworks-container"></div>
+    
+    <!-- Toast de compartilhamento -->
+    <div class="toast" id="toast">Link copiado! Compartilhe com seus amigos!</div>
+    
+    <div class="container">
+        <!-- Cabeçalho -->
+        <header class="header">
+            <h1 class="clan-name" id="clan-name">CLÃ TORMENT</h1>
+            <p class="subtitle">Família & Tradição & União</p>
+        </header>
+        
+        <!-- Conteúdo principal -->
+        <main class="main-content">
+            <!-- Mensagem principal -->
+            <div class="message-box">
+                <h2>Feliz Ano Novo de 2026!</h2>
+                <p>A <span class="highlight">Família Torment</span> deseja a todos os seus</p>
+                <p><span class="highlight">amigos, colaboradores e parceiros</span></p>
+                <p>um abençoado e fantástico Ano Novo de 2026!</p>
+                
+                <div class="adm-special">
+                    <h3>🌟 MENSAGEM ESPECIAL PARA NOSSOS ADMs 🌟</h3>
+                    <p>Queridos ADMs, nossa gratidão é imensa por vocês estarem conosco, somando e fazendo parte da nossa família!</p>
+                    <p>2026 será um ano de muitas conquistas, vitórias e coisas boas para todos nós!</p>
+                    <p>Continuem com a gente, pois juntos somos mais fortes e alcançaremos ainda mais!</p>
+                    <p style="text-align: center; margin-top: 1rem;">
+                        <span class="heart">❤️</span> FAMÍLIA TORMENT AGRADECE DE CORAÇÃO! <span class="heart">❤️</span>
+                    </p>
+                </div>
+                
+                <p>Que este novo ciclo traga realizações, prosperidade</p>
+                <p>e muitas conquistas para todos nós. Unidos somos invencíveis!</p>
+                
+                <!-- Mensagem inspiradora -->
+                <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(212, 175, 55, 0.3);">
+                    <p style="font-style: italic; color: #ffd700; font-size: 1.4rem;">
+                        "Juntos construímos, juntos crescemos, juntos venceremos!"
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Caixa especial para ADMs -->
+            <div class="adm-box">
+                <h3>🏆 AOS NOSSOS LÍDERES E ADMs 🏆</h3>
+                <p style="text-align: center; font-size: 1.3rem; margin-bottom: 1.5rem;">
+                    Vocês são a espinha dorsal do nosso clã!
+                </p>
+                <p>• Pelas horas dedicadas ao crescimento do grupo</p>
+                <p>• Pela paciência em ensinar os novos membros</p>
+                <p>• Pelo compromisso em manter a união da família</p>
+                <p>• Pela lealdade que fortalece nossos laços</p>
+                <p>• Pela visão que nos guia para o sucesso</p>
+                
+                <p style="text-align: center; margin-top: 1.5rem; font-weight: 600; color: #d4af37;">
+                    2026 SERÁ O ANO DA NOSSA MAIOR CONQUISTA!
+                </p>
+            </div>
+            
+            <!-- Contagem regressiva simbólica -->
+            <div class="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-value" id="days">00</div>
+                    <div class="countdown-label">DIAS</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="hours">00</div>
+                    <div class="countdown-label">HORAS</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="minutes">00</div>
+                    <div class="countdown-label">MINUTOS</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="seconds">00</div>
+                    <div class="countdown-label">SEGUNDOS</div>
+                </div>
+            </div>
+            
+            <!-- Botão de compartilhamento -->
+            <button class="share-button" id="share-button">
+                <i class="fas fa-share-alt"></i>
+                COMPARTILHAR COM A FAMÍLIA TORMENT
+            </button>
+            
+            <!-- Mensagem de agradecimento extra -->
+            <div style="text-align: center; margin-top: 1rem;">
+                <p style="color: #b8b8b8; font-size: 1.1rem;">
+                    <i class="fas fa-users" style="color: #d4af37; margin-right: 8px;"></i>
+                    Cada membro é importante. Cada ADM é essencial. Cada amigo é família.
+                </p>
+            </div>
+        </main>
+        
+        <!-- Rodapé -->
+        <footer class="footer">
+            <p>Com gratidão eterna e os melhores votos,</p>
+            <p class="signature">Diretoria Torment</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem; color: #b8b8b8;">
+                "O sucesso de um clã está na união de sua família"
+            </p>
+            <p style="margin-top: 0.5rem; font-size: 0.8rem; color: #888;">
+                Visite: https://clan-torment-2026-adms.vercel.app
+            </p>
+        </footer>
+        
+        <!-- Ano 2026 decorativo -->
+        <div class="year-2026">2026</div>
+    </div>
+
+    <script>
+        // Efeito especial quando a página é aberta
+        window.onload = function() {
+            setTimeout(() => {
+                // Criar um efeito visual de boas-vindas
+                document.body.style.animation = "none";
+                setTimeout(() => {
+                    document.body.style.transition = "all 0.5s ease";
+                    document.body.style.filter = "brightness(1.2)";
+                    setTimeout(() => {
+                        document.body.style.filter = "brightness(1)";
+                    }, 300);
+                }, 100);
+                
+                // Mostrar mensagem especial
+                console.log("%c🌟 CLÃ TORMENT 2026 🌟", "color: #d4af37; font-size: 20px; font-weight: bold;");
+                console.log("%cAos nossos ADMs: OBRIGADO por fazerem parte da nossa família!", "color: #ffd700; font-size: 16px;");
+            }, 500);
+        };
+        
+        // Criar partículas flutuantes
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 60;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Tamanho aleatório
+                const size = Math.random() * 5 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Posição aleatória
+                particle.style.left = `${Math.random() * 100}vw`;
+                particle.style.top = `${Math.random() * 100}vh`;
+                
+                // Cor aleatória (dourado e variações)
+                const goldVariations = [
+                    'rgba(212, 175, 55, 0.8)',
+                    'rgba(255, 215, 0, 0.7)',
+                    'rgba(255, 223, 0, 0.6)',
+                    'rgba(218, 165, 32, 0.7)',
+                    'rgba(255, 215, 0, 0.5)'
+                ];
+                const color = goldVariations[Math.floor(Math.random() * goldVariations.length)];
+                particle.style.backgroundColor = color;
+                
+                // Atraso e duração da animação
+                const delay = Math.random() * 5;
+                const duration = 5 + Math.random() * 5;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Criar efeito de fogos de artifício
+        function createFireworks() {
+            const container = document.querySelector('.fireworks-container');
+            
+            // Criar fogos periodicamente
+            setInterval(() => {
+                const firework = document.createElement('div');
+                firework.classList.add('firework');
+                
+                // Posição aleatória
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                firework.style.left = `${posX}vw`;
+                firework.style.top = `${posY}vh`;
+                
+                // Cor aleatória
+                const colors = ['#d4af37', '#ff4500', '#ffd700', '#ff6347', '#00bfff', '#9b59b6'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                firework.style.backgroundColor = color;
+                
+                // Tamanho aleatório
+                const size = Math.random() * 8 + 2;
+                firework.style.width = `${size}px`;
+                firework.style.height = `${size}px`;
+                
+                container.appendChild(firework);
+                
+                // Animação de explosão
+                const explosion = () => {
+                    // Expandir
+                    firework.style.transition = 'all 0.5s ease-out';
+                    firework.style.transform = 'scale(25)';
+                    firework.style.opacity = '0';
+                    
+                    // Remover após animação
+                    setTimeout(() => {
+                        if (firework.parentNode) {
+                            firework.parentNode.removeChild(firework);
+                        }
+                    }, 500);
+                };
+                
+                // Pequeno atraso antes da explosão
+                setTimeout(explosion, 100);
+                
+            }, 700); // Criar novo fogo a cada 700ms
+        }
+        
+        // Atualizar contagem regressiva
+        function updateCountdown() {
+            // Data alvo: 1 de janeiro de 2026
+            const targetDate = new Date('January 1, 2026 00:00:00').getTime();
+            const now = new Date().getTime();
+            const timeLeft = targetDate - now;
+            
+            // Se já passou da data alvo, mostrar zeros
+            if (timeLeft < 0) {
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                
+                // Mudar mensagem se já é 2026
+                if (new Date().getFullYear() >= 2026) {
+                    document.querySelector('.countdown').innerHTML = 
+                        '<div style="font-size: 2rem; color: #d4af37; padding: 2rem;">🎉 2026 JÁ COMEÇOU! 🎉</div>';
+                }
+                return;
+            }
+            
+            // Calcular dias, horas, minutos e segundos
+            const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+            
+            // Atualizar os elementos
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        // Função para mostrar toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Função para compartilhar
+        function sharePage() {
+            const shareUrl = 'https://clan-torment-2026-adms.vercel.app';
+            const shareText = '🌟 CLÃ TORMENT 2026 🌟\n\nA Família Torment agradece aos ADMs e deseja um 2026 abençoado! Juntos somos mais fortes! 🎉\n\n' + shareUrl;
+            
+            // Verificar se o navegador suporta Web Share API
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Clã TormenT 2026 - Mensagem aos ADMs',
+                    text: shareText,
+                    url: shareUrl
+                })
+                .then(() => console.log('Compartilhado com sucesso!'))
+                .catch(error => console.log('Erro ao compartilhar:', error));
+            } else {
+                // Fallback para copiar o link
+                navigator.clipboard.writeText(shareText)
+                    .then(() => {
+                        showToast('📋 Mensagem copiada! Cole no grupo dos ADMs!');
+                    })
+                    .catch(err => {
+                        // Fallback mais antigo
+                        const textArea = document.createElement('textarea');
+                        textArea.value = shareText;
+                        document.body.appendChild(textArea);
+                        textArea.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(textArea);
+                        showToast('📋 Mensagem copiada! Cole no grupo dos ADMs!');
+                    });
+            }
+        }
+        
+        // Inicializar quando a página carregar
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            createFireworks();
+            updateCountdown();
+            
+            // Atualizar contagem regressiva a cada segundo
+            setInterval(updateCountdown, 1000);
+            
+            // Efeito de digitação no título
+            const clanName = document.getElementById('clan-name');
+            const originalText = clanName.textContent;
+            clanName.textContent = '';
+            
+            let i = 0;
+            const typeWriter = () => {
+                if (i < originalText.length) {
+                    clanName.textContent += originalText.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 100);
+                } else {
+                    // Adicionar efeito especial após digitação
+                    clanName.style.textShadow = '0 0 20px rgba(212, 175, 55, 0.9)';
+                }
+            };
+            
+            // Iniciar efeito de digitação após um breve delay
+            setTimeout(typeWriter, 500);
+            
+            // Adicionar evento ao botão de compartilhamento
+            document.getElementById('share-button').addEventListener('click', sharePage);
+            
+            // Efeito de confete ao clicar no botão
+            document.getElementById('share-button').addEventListener('click', function() {
+                // Efeito visual
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+                
+                // Criar mini efeito de confete
+                for(let j = 0; j < 20; j++) {
+                    setTimeout(() => {
+                        const confetti = document.createElement('div');
+                        confetti.style.position = 'fixed';
+                        confetti.style.width = '10px';
+                        confetti.style.height = '10px';
+                        confetti.style.background = ['#d4af37', '#ffd700', '#ff4500', '#00bfff'][j % 4];
+                        confetti.style.borderRadius = '50%';
+                        confetti.style.left = `${Math.random() * 100}vw`;
+                        confetti.style.top = '0';
+                        confetti.style.zIndex = '100';
+                        confetti.style.animation = `fall ${1 + Math.random()}s linear forwards`;
+                        
+                        // Adicionar animação de queda
+                        const style = document.createElement('style');
+                        style.textContent = `
+                            @keyframes fall {
+                                to {
+                                    top: 100vh;
+                                    opacity: 0;
+                                    transform: translateY(0) rotate(${Math.random() * 360}deg);
+                                }
+                            }
+                        `;
+                        document.head.appendChild(style);
+                        
+                        document.body.appendChild(confetti);
+                        setTimeout(() => confetti.remove(), 1000);
+                    }, j * 50);
+                }
+            });
+            
+            // Efeito de brilho nas caixas de ADM
+            const admBoxes = document.querySelectorAll('.adm-box, .adm-special');
+            admBoxes.forEach(box => {
+                box.addEventListener('mouseenter', () => {
+                    box.style.transform = 'translateY(-5px)';
+                    box.style.boxShadow = '0 15px 35px rgba(255, 215, 0, 0.3)';
+                });
+                
+                box.addEventListener('mouseleave', () => {
+                    box.style.transform = 'translateY(0)';
+                    box.style.boxShadow = 'none';
+                });
+            });
+            
+            // Inicializar mensagem no console
+            console.log("%c========================================", "color: #d4af37");
+            console.log("%cMENSAGEM AOS ADMs DO CLÃ TORMENT", "color: #ffd700; font-size: 18px; font-weight: bold;");
+            console.log("%cObrigado por fazerem parte da nossa família!", "color: #fff; font-size: 14px;");
+            console.log("%c2026 será um ano de muitas conquistas!", "color: #d4af37; font-size: 14px;");
+            console.log("%c========================================", "color: #d4af37");
+        });
+    </script>
+</body>
+</html>
